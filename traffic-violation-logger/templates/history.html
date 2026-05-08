@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<h4 class="mb-3">Violation History</h4>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="GET" class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label">Vehicle Number</label>
+        <input type="text" name="vehicle" class="form-control" value="{{ vehicle }}" placeholder="e.g. MH12AB1234" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+          <option value="">All</option>
+          <option {% if status == 'Unpaid' %}selected{% endif %}>Unpaid</option>
+          <option {% if status == 'Paid' %}selected{% endif %}>Paid</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Violation Type</label>
+        <input type="text" name="vtype" class="form-control" value="{{ vtype }}" placeholder="e.g. Overspeeding" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">From Date</label>
+        <input type="date" name="date_from" class="form-control" value="{{ date_from }}" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">To Date</label>
+        <input type="date" name="date_to" class="form-control" value="{{ date_to }}" />
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
+        <a href="/history" class="btn btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>#</th><th>Vehicle</th><th>Violation</th><th>Location</th>
+          <th>Date</th><th>Fine (₹)</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in violations %}
+        <tr>
+          <td>{{ v.id }}</td>
+          <td><strong>{{ v.vehicle_number }}</strong></td>
+          <td>{{ v.violation_type }}</td>
+          <td>{{ v.location }}</td>
+          <td>{{ v.date }}</td>
+          <td>{{ v.fine_amount }}</td>
+          <td>
+            <span class="badge {% if v.status == 'Paid' %}bg-success{% else %}bg-danger{% endif %}">
+              {{ v.status }}
+            </span>
+          </td>
+          <td class="d-flex gap-1">
+            <a href="/challan/{{ v.id }}" class="btn btn-sm btn-outline-primary">Challan</a>
+            {% if v.status == 'Unpaid' %}
+            <form method="POST" action="/pay/{{ v.id }}">
+              <button class="btn btn-sm btn-success">Pay</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="text-center text-muted py-3">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

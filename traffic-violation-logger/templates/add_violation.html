@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header"><i class="bi bi-plus-circle me-2"></i>Log New Violation</div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Vehicle Number</label>
+            <input type="text" name="vehicle_number" class="form-control" placeholder="e.g. MH12AB1234" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Violation Type</label>
+            <select name="violation_type" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option>No Helmet</option>
+              <option>Overspeeding</option>
+              <option>Signal Jump</option>
+              <option>Wrong Parking</option>
+              <option>No Seatbelt</option>
+              <option>Drunk Driving</option>
+              <option>Using Mobile While Driving</option>
+              <option>Triple Riding</option>
+              <option>No License</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" name="location" class="form-control" placeholder="e.g. MG Road, Pune" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" required
+                   value="{{ today }}" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Fine Amount (₹)</label>
+            <input type="number" name="fine_amount" class="form-control" min="0" step="0.01" required />
+          </div>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-save me-1"></i>Log Violation & Generate Challan
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

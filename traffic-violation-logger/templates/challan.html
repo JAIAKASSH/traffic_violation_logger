@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-receipt me-2"></i>Traffic Challan #{{ v.id }}</span>
+        <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-printer me-1"></i>Print
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-8">
+            <table class="table table-borderless">
+              <tr><th>Vehicle Number</th><td>{{ v.vehicle_number }}</td></tr>
+              <tr><th>Violation</th><td>{{ v.violation_type }}</td></tr>
+              <tr><th>Location</th><td>{{ v.location }}</td></tr>
+              <tr><th>Date</th><td>{{ v.date }}</td></tr>
+              <tr><th>Fine Amount</th><td>₹ {{ v.fine_amount }}</td></tr>
+              <tr>
+                <th>Status</th>
+                <td>
+                  <span class="badge {% if v.status == 'Paid' %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                    {{ v.status }}
+                  </span>
+                </td>
+              </tr>
+            </table>
+            {% if v.status == 'Unpaid' %}
+            <form method="POST" action="/pay/{{ v.id }}">
+              <button class="btn btn-success"><i class="bi bi-check-circle me-1"></i>Mark as Paid</button>
+            </form>
+            {% endif %}
+          </div>
+          <div class="col-4 text-center">
+            <p class="text-muted small mb-1">Scan to check status</p>
+            <img src="{{ url_for('static', filename=qr_path) }}" alt="QR Code" class="img-fluid border p-1" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="/history" class="btn btn-link mt-2">← Back to History</a>
+  </div>
+</div>
+{% endblock %}

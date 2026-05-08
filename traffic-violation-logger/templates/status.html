@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Challan Status #{{ v.id }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
+  <div class="card shadow" style="max-width:420px;width:100%">
+    <div class="card-header text-center bg-dark text-white">
+      <strong>Traffic Challan Status</strong>
+    </div>
+    <div class="card-body">
+      <div class="text-center mb-3">
+        <span class="badge fs-5 {% if v.status == 'Paid' %}bg-success{% else %}bg-danger{% endif %} px-4 py-2">
+          {{ v.status }}
+        </span>
+      </div>
+      <table class="table table-borderless">
+        <tr><th>Challan #</th><td>{{ v.id }}</td></tr>
+        <tr><th>Vehicle</th><td>{{ v.vehicle_number }}</td></tr>
+        <tr><th>Violation</th><td>{{ v.violation_type }}</td></tr>
+        <tr><th>Location</th><td>{{ v.location }}</td></tr>
+        <tr><th>Date</th><td>{{ v.date }}</td></tr>
+        <tr><th>Fine</th><td>₹ {{ v.fine_amount }}</td></tr>
+      </table>
+      {% if v.status == 'Unpaid' %}
+      <div class="alert alert-warning text-center">Please pay your fine at the nearest traffic office.</div>
+      {% else %}
+      <div class="alert alert-success text-center">Fine has been paid. Thank you.</div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
